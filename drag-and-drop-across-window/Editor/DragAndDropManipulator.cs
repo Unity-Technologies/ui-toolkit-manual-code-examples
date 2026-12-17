@@ -128,6 +128,10 @@
                     dropLabel.text = $"Containing '{draggedName}'...\n\n" +
                         $"(You can also drag from here)";
                     target.RemoveFromClassList("drop-area--dropping");
+
+                    // Tell the operating system that the drop succeeded. On macOS, if you don't call this, the drag
+                    // image slides back to its source.
+                    DragAndDrop.AcceptDrag();
                 }
             }
         }
